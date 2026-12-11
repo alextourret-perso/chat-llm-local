@@ -4,6 +4,7 @@ carnet.md
 #dossier
 __pycache__/
 .venv/
+Perso/
 
 #fichiers de même type
 *.pyc
