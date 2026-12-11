@@ -4,7 +4,6 @@ from ollama import ResponseError
 prompt_system = "Réponds de maniére concise et en français aux questions posées. Si tu ne sais pas, dit simplement « je ne sais pas » plutôt que d'inventer."
 message_user = "Quel est la capital de l'allemagne"
 
-url = 'http://localhost:11434/api/chat'
 messages= [
                 {
                     "role":"system", 
