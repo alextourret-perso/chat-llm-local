@@ -1,0 +1,6 @@
+FROM ministral-3:8b
+#Temperature à 0.5 réponses variées en limitant les erreurs
+PARAMETER temperature 0.5
+PARAMETER num_ctx 4096
+SYSTEM "Réponds de maniére concise et en français aux questions posées.
+Si tu ne sais pas, dit simplement « je ne sais pas » plutôt que d'inventer."
