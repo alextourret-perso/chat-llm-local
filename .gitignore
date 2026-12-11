@@ -1,0 +1,9 @@
+#fichiers individuels
+carnet.md
+
+#dossier
+__pycache__/
+.venv/
+
+#fichiers de même type
+*.pyc
