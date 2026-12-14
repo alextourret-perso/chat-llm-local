@@ -10,12 +10,6 @@ import psutil
 MODELE = "gemma3:4b"
 PROMPT_SYSTEME = "Réponds de maniére concise et en français aux questions posées. Si tu ne sais pas, dit simplement « je ne sais pas » plutôt que d'inventer."
 
-def quitter():
-    time.sleep(2)
-    keyboard.press_and_release('ctrl+w')  # ferme l'onglet
-    p = psutil.Process(os.getpid())
-    p.terminate()  # tue le processus Streamlit
-
 def ajout_prompt_system():
     st.session_state.messages.append({"role": "system", "content": PROMPT_SYSTEME})
 
@@ -62,9 +56,12 @@ if prompt := st.chat_input("What is up?"):
 
         except ConnectionError:
             st.error("Impossible d'établir la connexion à Ollama")
+            st.session_state.messages.pop()
         except httpx.ConnectError as e:
             st.error(f"Impossible d'établir la connexion à Ollama : {e}")
+            st.session_state.messages.pop()
         except ResponseError as e:
+            st.session_state.messages.pop()
             if e.status_code == 404:
                 st.error(f"l'erreur 404:{e.error}")
             else:
