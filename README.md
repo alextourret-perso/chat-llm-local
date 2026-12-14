@@ -2,13 +2,16 @@
 Le programme permet de dialoguer avec un LLM local.
 
 ## Contexte
-un projet d'apprentissage, en 13 jours, d'un chat avec un LLM local.
+Un projet d'apprentissage, en 13 jours, d'un chat avec un LLM local.
+
+## Fonctionnalités du ChatBot
+Il fonctionne **100 % en local**, affiche la réponse en streaming, garde la mémoire de la conversation et gère les erreurs.
 
 ## Prérequis
-- Windows version 10 Pro ou plus récent
+- Windows version 10 ou plus récent
 - Python version 3.12 ou plus récent
 - Ollama en version 0.40 ou plus récent
-- Modéle gemma3:4b
+- Modèle gemma3:4b
 
 ## Installation
 Récupération du projet : 
@@ -48,8 +51,6 @@ Le ChatBot peut se lancer via la commande:
 ```
 python chatbot.py
 ```
-### Fonctionnalité du ChatBot
-Il fonctionne **100 % en local**, affiche la réponse en streaming, garde la mémoire de la conversation et gère les erreurs.
 
 ### Commandes disponibles
 #### /historique
@@ -64,8 +65,6 @@ Le ChatBot peut se lancer via la commande:
 ```
 streamlit run app.py
 ```
-### Fonctionnalité du ChatBot
-Il fonctionne **100 % en local**, affiche la réponse en streaming, garde la mémoire de la conversation et gère les erreurs.
 ### Commande disponible
 #### /reset
 Remet à zéro l'historique des dialogues
