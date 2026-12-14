@@ -37,11 +37,16 @@ installation de la dernière version d'ollama
 ```
 pip install ollama
 ```
+installation de streamlit
+```
+pip install streamlit
+```
+
 
 ## Lancement du ChatBot
 Le ChatBot peut se lancer via la commande:
 ```
-python chatbot.py
+streamlit run app.py
 ```
 ## Fonctionnalité du ChatBot
 Il fonctionne **100 % en local**, affiche la réponse en streaming, garde la mémoire de la conversation et gère les erreurs.
