@@ -15,15 +15,18 @@ if "messages" not in st.session_state:
     ajout_prompt_system()
 
 prompt = st.chat_input("Que veux-tu savoir?")
+if prompt == "/reset":
+    st.session_state.messages = []
+    ajout_prompt_system()
+
+for message in st.session_state.messages:
+    if message["role"] != "system":
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+
 if prompt:
-    if prompt == "/reset":
-        st.session_state.messages = []
-        ajout_prompt_system()
-    else:
-        for message in st.session_state.messages:
-            if message["role"] != "system":
-                with st.chat_message(message["role"]):
-                    st.markdown(message["content"])
+    if prompt != "/reset":
         # Affiche les messages de l'utilisateur dans le chat container
         with st.chat_message("user"):
             st.markdown(prompt)
