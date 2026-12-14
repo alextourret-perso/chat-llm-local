@@ -1,6 +1,7 @@
 import streamlit as st
 from ollama import chat
 from ollama import ResponseError
+import httpx
 
 
 MODELE = "gemma3:4b"
