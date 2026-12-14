@@ -16,19 +16,15 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
     ajout_prompt_system()
 
-
-for message in st.session_state.messages:
-    if message["role"] != "system":
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
-
-
-
 if prompt := st.chat_input("What is up?"):
     if prompt == "/reset":
         st.session_state.messages = []
         ajout_prompt_system()
     else:
+        for message in st.session_state.messages:
+            if message["role"] != "system":
+                with st.chat_message(message["role"]):
+                    st.markdown(message["content"])
         # Affiche les messages de l'utilisateur dans le chat container
         with st.chat_message("user"):
             st.markdown(prompt)
@@ -43,7 +39,6 @@ if prompt := st.chat_input("What is up?"):
                                     for m in st.session_state.messages]#historique
                                     , stream=True):
                     response += morceau['message']['content']
-                #response = f"Echo: {prompt}"
             # Affiche les réponses de l'assistant dans le chat container
             with st.chat_message("assistant"):
                 st.markdown(response)
