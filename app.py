@@ -2,13 +2,10 @@ import streamlit as st
 from ollama import chat
 from ollama import ResponseError
 import httpx
-
-
-MODELE = "gemma3:4b"
-PROMPT_SYSTEME = "Réponds de maniére concise et en français aux questions posées. Si tu ne sais pas, dit simplement « je ne sais pas » plutôt que d'inventer."
+import chatbot
 
 def ajout_prompt_system():
-    st.session_state.messages.append({"role": "system", "content": PROMPT_SYSTEME})
+    st.session_state.messages.append({"role": "system", "content": chatbot.PROMPT_SYSTEME})
 
 st.title("Mon premier ChatBot")
 
@@ -36,7 +33,7 @@ if prompt:
             st.session_state.messages.append({"role": "user", "content": prompt})
             ##Envoi vers Ollama 
             response = ""
-            for morceau in chat(model=MODELE, 
+            for morceau in chat(model=chatbot.MODELE, 
                                 messages=st.session_state.messages                                   
                                 , stream=True):
                     response += morceau['message']['content']
