@@ -1,10 +1,6 @@
 import streamlit as st
 from ollama import chat
 from ollama import ResponseError
-import time
-import keyboard
-import os
-import psutil
 
 
 MODELE = "gemma3:4b"
