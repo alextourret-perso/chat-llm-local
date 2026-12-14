@@ -58,5 +58,3 @@ if prompt:
                 st.error(f"l'erreur 404:{e.error}")
             else:
                 st.error(f"Erreur: {e.error}")
-
-st.write(st.session_state.messages)
