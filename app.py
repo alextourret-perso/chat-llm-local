@@ -61,13 +61,13 @@ if prompt := st.chat_input("What is up?"):
             st.session_state.messages.append({"role": "assistant", "content": response})
 
         except ConnectionError:
-            print("Impossible d'établir la connexion à Ollama")
+            st.error("Impossible d'établir la connexion à Ollama")
         except httpx.ConnectError as e:
-            print(f"Impossible d'établir la connexion à Ollama : {e}")
+            st.error(f"Impossible d'établir la connexion à Ollama : {e}")
         except ResponseError as e:
             if e.status_code == 404:
-                print(f"l'erreur 404:{e.error}")
+                st.error(f"l'erreur 404:{e.error}")
             else:
-                print(f"Erreur: {e.error}")
+                st.error(f"Erreur: {e.error}")
 
 st.write(st.session_state.messages)
