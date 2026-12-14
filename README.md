@@ -12,7 +12,7 @@ un projet d'apprentissage, en 13 jours, d'un chat avec un LLM local.
 
 ## Installation
 Récupération du projet : 
-`git clone <url du dépôt>`, puis `cd chat-llm-local`.
+`git clone https://github.com/alextourret-perso/chat-llm-local.git`, puis `cd chat-llm-local`.
 
 Installation d'Ollama https://ollama.com/download
 
@@ -43,20 +43,33 @@ pip install streamlit
 ```
 
 
-## Lancement du ChatBot
+## Lancement du ChatBot par le terminal
+Le ChatBot peut se lancer via la commande:
+```
+python chatbot.py
+```
+### Fonctionnalité du ChatBot
+Il fonctionne **100 % en local**, affiche la réponse en streaming, garde la mémoire de la conversation et gère les erreurs.
+
+### Commandes disponibles
+#### /historique
+Affiche l'ensemble des dialogues entre l'utilisateur et le chatbot
+#### /reset
+Remet à zéro l'historique des dialogues
+#### /bye
+Quitter l'application
+
+## Lancement du ChatBot web
 Le ChatBot peut se lancer via la commande:
 ```
 streamlit run app.py
 ```
-## Fonctionnalité du ChatBot
+### Fonctionnalité du ChatBot
 Il fonctionne **100 % en local**, affiche la réponse en streaming, garde la mémoire de la conversation et gère les erreurs.
-## Commandes disponibles
-### /historique
-Affiche l'ensemble des dialogues entre l'utilisateur et le chatbot
-### /reset
+### Commande disponible
+#### /reset
 Remet à zéro l'historique des dialogues
-### /bye
-Quitter l'application
+
 
 ## À venir
-interface web, Docker…
+Docker…
