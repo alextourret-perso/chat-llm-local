@@ -17,7 +17,8 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
     ajout_prompt_system()
 
-if prompt := st.chat_input("What is up?"):
+prompt = st.chat_input("Que veux-tu savoir?")
+if prompt:
     if prompt == "/reset":
         st.session_state.messages = []
         ajout_prompt_system()
@@ -36,9 +37,8 @@ if prompt := st.chat_input("What is up?"):
             ##Envoi vers Ollama 
             response = ""
             for morceau in chat(model=MODELE, 
-                                    messages=[{"role": m["role"], "content": m["content"]}
-                                    for m in st.session_state.messages]#historique
-                                    , stream=True):
+                                messages=st.session_state.messages                                   
+                                , stream=True):
                     response += morceau['message']['content']
             # Affiche les réponses de l'assistant dans le chat container
             with st.chat_message("assistant"):
