@@ -3,9 +3,15 @@ from ollama import chat
 from ollama import ResponseError
 import httpx
 import chatbot
+import time
 
 def ajout_prompt_system():
     st.session_state.messages.append({"role": "system", "content": chatbot.PROMPT_SYSTEME})
+
+def stream_data(reponse):
+    for word in reponse.split(" "):
+        yield word + " "
+        time.sleep(0.02)
 
 st.title("Mon premier ChatBot")
 
@@ -13,6 +19,7 @@ st.title("Mon premier ChatBot")
 if "messages" not in st.session_state:
     st.session_state.messages = []
     ajout_prompt_system()
+
 
 prompt = st.chat_input("Que veux-tu savoir?")
 if prompt == "/reset":
@@ -42,7 +49,7 @@ if prompt:
                     response += morceau['message']['content']
             # Affiche les réponses de l'assistant dans le chat container
             with st.chat_message("assistant"):
-                st.markdown(response)
+                st.write_stream(stream_data(response))
             # Ajoute les réponses de l'assistant dans le chat history
             st.session_state.messages.append({"role": "assistant", "content": response})
 
