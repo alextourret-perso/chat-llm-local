@@ -18,13 +18,27 @@ def nouvelle_conversation(prompt_system):
 
 st.title("Mon premier ChatBot")
 st.sidebar.title("Paramètres")
+
+try:
+    response: ollama.ListResponse = ollama.list()
+except ConnectionError:
+    st.error("Impossible d'établir la connexion à Ollama")
+    st.stop()
+    
+models = [model.name for model in response.models]
+if not models:
+    st.error("Aucun modèle disponible sur Ollama")
+    st.stop()
+else:
+    index_modele_defaut = models.index(chatbot.MODELE) if chatbot.MODELE in models else 0
+
 with st.sidebar:
     prompt_system = st.text_area("Prompt systéme: ", value = chatbot.PROMPT_SYSTEME)
     temperature = st.slider("Température", min_value = 0.0, max_value = 1.5, value = 0.5, step = 0.1)
-    response: ollama.ListResponse = ollama.list()
-    models = [model.name for model in response.models]
-    select_model = st.selectbox("Modèle", options=models, index=models.index(chatbot.MODELE))
+    select_model = st.selectbox("Modèle", options=models, index=index_modele_defaut)
     st.button("Nouvelle conversation", on_click=nouvelle_conversation, args=(prompt_system,))
+
+
 
 
 
