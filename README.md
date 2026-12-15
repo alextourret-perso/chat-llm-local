@@ -1,4 +1,4 @@
-# Création d'un ChatBot en python
+# Chatbot local avec Ollama, Python et Streamlit
 Le programme permet de dialoguer avec un LLM local.
 
 ## Contexte
@@ -36,7 +36,7 @@ installation de la dernière version de pip
 ```
 python.exe -m pip install --upgrade pip
 ```
-installation de la dernière version d'ollama
+installation de la dernière bibliothèque Python ollama
 ```
 pip install ollama
 ```
