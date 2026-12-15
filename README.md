@@ -61,12 +61,17 @@ Remet à zéro l'historique des dialogues
 Quitter l'application
 
 ## Lancement du ChatBot web
+
+### Fonctionnalités spécifiques
+- Affichage en streaming
+- Réglages dans la barre latérale du prompt system, de la température et du modèle
+
 Le ChatBot peut se lancer via la commande:
 ```
 streamlit run app.py
 ```
 ### Commande disponible
-#### /reset
+#### Bouton nouvelle conversation
 Remet à zéro l'historique des dialogues
 
 
