@@ -24,6 +24,8 @@ with st.sidebar:
     response: ollama.ListResponse = ollama.list()
     models = [model.name for model in response.models]
     select_model = st.selectbox("Modèle", options=models, index=models.index(chatbot.MODELE))
+    st.button("Nouvelle conversation", on_click=nouvelle_conversation, args=(prompt_system,))
+
 
 
 
@@ -40,8 +42,6 @@ if st.session_state.messages[0]["content"] != prompt_system:
 
 
 prompt = st.chat_input("Que veux-tu savoir?")
-if prompt == "/reset":
-    nouvelle_conversation(prompt_system)
 
 for message in st.session_state.messages:
     if message["role"] != "system":
@@ -50,34 +50,33 @@ for message in st.session_state.messages:
 
 
 if prompt:
-    if prompt != "/reset":
-        # Affiche les messages de l'utilisateur dans le chat container
-        with st.chat_message("user"):
-            st.markdown(prompt)
+    # Affiche les messages de l'utilisateur dans le chat container
+    with st.chat_message("user"):
+        st.markdown(prompt)
+    
+    try:
         
-        try:
-            
-            # Ajoute le message utilisateur dans le chat history
-            st.session_state.messages.append({"role": "user", "content": prompt})
-            ##Envoi vers Ollama retour en streaming
-            with st.chat_message("assistant"):
-                response = st.write_stream(flux_texte(historique_message=st.session_state.messages, 
-                                                      temperature=temperature, 
-                                                      select_model=select_model))
+        # Ajoute le message utilisateur dans le chat history
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        ##Envoi vers Ollama retour en streaming
+        with st.chat_message("assistant"):
+            response = st.write_stream(flux_texte(historique_message=st.session_state.messages, 
+                                                    temperature=temperature, 
+                                                    select_model=select_model))
 
-            # Ajoute les réponses de l'assistant dans le chat history
-            st.session_state.messages.append({"role": "assistant", "content": response})
+        # Ajoute les réponses de l'assistant dans le chat history
+        st.session_state.messages.append({"role": "assistant", "content": response})
 
-        except ConnectionError:
-            st.error("Impossible d'établir la connexion à Ollama")
-            st.session_state.messages.pop()
-        except httpx.ConnectError as e:
-            st.error(f"Impossible d'établir la connexion à Ollama : {e}")
-            st.session_state.messages.pop()
-        except ResponseError as e:
-            st.session_state.messages.pop()
-            if e.status_code == 404:
-                st.error(f"l'erreur 404:{e.error}")
-            else:
-                st.error(f"Erreur: {e.error}")
-st.write(st.session_state.messages)
+    except ConnectionError:
+        st.error("Impossible d'établir la connexion à Ollama")
+        st.session_state.messages.pop()
+    except httpx.ConnectError as e:
+        st.error(f"Impossible d'établir la connexion à Ollama : {e}")
+        st.session_state.messages.pop()
+    except ResponseError as e:
+        st.session_state.messages.pop()
+        if e.status_code == 404:
+            st.error(f"l'erreur 404:{e.error}")
+        else:
+            st.error(f"Erreur: {e.error}")
+
