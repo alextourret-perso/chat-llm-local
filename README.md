@@ -65,6 +65,8 @@ Quitter l'application
 ### Fonctionnalités spécifiques
 - Affichage en streaming
 - Réglages dans la barre latérale du prompt system, de la température et du modèle
+- sauvegarde et rechargement des conversations
+- limitation des messages envoyés aux 5 derniéres questions/réponses
 
 Le ChatBot peut se lancer via la commande:
 ```
