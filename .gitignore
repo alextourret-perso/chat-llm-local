@@ -5,7 +5,7 @@ carnet.md
 __pycache__/
 .venv/
 Perso/
-conversation/
+conversations/
 
 #fichiers de même type
 *.pyc
