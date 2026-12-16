@@ -1,8 +1,15 @@
+from os import mkdir
+from pathlib import Path
 import streamlit as st
 from ollama import ResponseError
 import ollama
 import httpx
 import chatbot
+from datetime import datetime
+import json
+
+DOSSIER_CONVERSATIONS = Path(__file__).parent / "conversations"
+
 
 def flux_texte(historique_message, temperature, select_model):
     for morceau in ollama.chat(model=select_model,
@@ -14,7 +21,14 @@ def flux_texte(historique_message, temperature, select_model):
 
 
 def nouvelle_conversation(prompt_system):
+    st.session_state.id_conversation = datetime.now().strftime("%Y%m%d_%H%M%S") 
     st.session_state.messages = [{"role": "system", "content": prompt_system}]
+
+def sauvegarder_conversation():
+    folder = Path(DOSSIER_CONVERSATIONS)
+    folder.mkdir(parents=True, exist_ok=True)
+    with open(folder / f"{st.session_state.id_conversation}.json", "w", encoding="utf-8") as f:
+        json.dump(st.session_state.messages, f, indent= 2 , ensure_ascii= False)
 
 st.title("Mon premier ChatBot")
 st.sidebar.title("Paramètres")
@@ -80,6 +94,7 @@ if prompt:
 
         # Ajoute les réponses de l'assistant dans le chat history
         st.session_state.messages.append({"role": "assistant", "content": response})
+        sauvegarder_conversation()
 
     except ConnectionError:
         st.error("Impossible d'établir la connexion à Ollama")
