@@ -36,15 +36,10 @@ installation de la dernière version de pip
 ```
 python.exe -m pip install --upgrade pip
 ```
-installation de la dernière bibliothèque Python ollama
+installation des bibliothéques du projet
 ```
-pip install ollama
+pip install -r requirements.txt
 ```
-installation de streamlit
-```
-pip install streamlit
-```
-
 
 ## Lancement du ChatBot par le terminal
 Le ChatBot peut se lancer via la commande:
