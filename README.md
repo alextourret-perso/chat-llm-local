@@ -3,6 +3,7 @@ Le programme permet de dialoguer avec un LLM local.
 
 ## Contexte
 Un projet d'apprentissage, en 13 jours, d'un chat avec un LLM local.
+![Capture de l'application](docs/capture.png)
 
 ## Fonctionnalités du ChatBot
 Il fonctionne **100 % en local**, affiche la réponse en streaming, garde la mémoire de la conversation et gère les erreurs.
@@ -40,6 +41,13 @@ installation des bibliothéques du projet
 ```
 pip install -r requirements.txt
 ```
+## Configuration
+
+### Variables d'environnement
+CHAT_DOSSIER_CONVERSATIONS = dossier contenant les conversations sauvegardées
+CHAT_MAX_MESSAGES_ENVOYES = nombre de messages envoyés au LLM
+CHAT_PROMPT_SYSTEME = prompt system par défaut
+CHAT_MODELE = Modèle utilisé
 
 ## Lancement du ChatBot par le terminal
 Le ChatBot peut se lancer via la commande:
@@ -73,6 +81,10 @@ Remet à zéro l'historique des dialogues
 
 #### Bouton charger la conversation
 Charge la conversation sélectionner dans la listbox conversations enregistrées
+
+
+## Tests
+lancer python -m pytest -v à lancer depuis la racine.
 
 ## À venir
 Docker…
