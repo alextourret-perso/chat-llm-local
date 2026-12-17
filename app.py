@@ -3,13 +3,11 @@ import streamlit as st
 from ollama import ResponseError
 import ollama
 import httpx
-import chatbot
 from datetime import datetime
 import json
+import config
 
-DOSSIER_CONVERSATIONS = Path(__file__).parent / "conversations"
-MAX_MESSAGES_ENVOYES = 10
-
+DOSSIER_CONVERSATIONS = config.DOSSIER_CONVERSATIONS
 DOSSIER_CONVERSATIONS.mkdir(parents=True, exist_ok=True)
 
 def flux_texte(historique_message, temperature, select_model):
@@ -42,7 +40,7 @@ def charger_conversation(id_conversation):
         st.session_state.prompt_system = st.session_state.messages[0]["content"]
 
 def messages_a_envoyer(messages):
-    return [messages[0]] + messages[1:][-MAX_MESSAGES_ENVOYES:]
+    return [messages[0]] + messages[1:][-config.MAX_MESSAGES_ENVOYES:]
 
 st.title("Mon premier ChatBot")
 st.sidebar.title("Paramètres")
@@ -58,10 +56,10 @@ if not models:
     st.error("Aucun modèle disponible sur Ollama")
     st.stop()
 else:
-    index_modele_defaut = models.index(chatbot.MODELE) if chatbot.MODELE in models else 0
+    index_modele_defaut = models.index(config.MODELE) if config.MODELE in models else 0
 
 if "prompt_system" not in st.session_state:
-    st.session_state.prompt_system = chatbot.PROMPT_SYSTEME
+    st.session_state.prompt_system = config.PROMPT_SYSTEME
 
 conversations = lister_conversations()
 
