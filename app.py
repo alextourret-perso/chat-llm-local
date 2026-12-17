@@ -67,7 +67,7 @@ conversations = lister_conversations()
 
 
 with st.sidebar:
-    prompt_system = st.text_area("Prompt systéme: ", value = chatbot.PROMPT_SYSTEME)
+    prompt_system = st.text_area("Prompt systéme: ", key = "prompt_system")
     temperature = st.slider("Température", min_value = 0.0, max_value = 1.5, value = 0.5, step = 0.1)
     select_model = st.selectbox("Modèle", options=models, index=index_modele_defaut)
     id_conversation = st.selectbox("conversations enregistrées", options = conversations)

@@ -76,6 +76,8 @@ streamlit run app.py
 #### Bouton nouvelle conversation
 Remet à zéro l'historique des dialogues
 
+#### Bouton charger la conversation
+Charge la conversation sélectionner dans la listbox conversations enregistrées
 
 ## À venir
 Docker…
