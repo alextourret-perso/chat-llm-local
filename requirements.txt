@@ -1,0 +1,4 @@
+ollama==0.6.5
+streamlit==1.68.0
+httpx==0.29.0
+requests==2.34.2

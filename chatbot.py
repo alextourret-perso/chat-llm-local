@@ -1,9 +1,7 @@
 from ollama import chat
 from ollama import ResponseError
 import httpx
-
-PROMPT_SYSTEME = "Réponds de maniére concise et en français aux questions posées. Si tu ne sais pas, dit simplement « je ne sais pas » plutôt que d'inventer."
-MODELE = "gemma3:4b"
+import config
 
 
 
@@ -13,7 +11,7 @@ def ajout_reponse_modele(reponse, historique_message):
 
 def creation_question_modele(question, historique_message):
     if historique_message == []:
-        historique_message.append({"role":"system", "content":PROMPT_SYSTEME})
+        historique_message.append({"role":"system", "content":config.PROMPT_SYSTEME})
     
     historique_message.append({"role":"user","content":question})
     
@@ -40,7 +38,7 @@ def main():
                         historique = creation_question_modele(question=question, historique_message=historique)
                         reponse = ""
                         debut = True
-                        for morceau in chat(model=MODELE, messages=historique, stream=True):
+                        for morceau in chat(model=config.MODELE, messages=historique, stream=True):
                             reponse += morceau['message']['content']
                             if debut == True:
                                 print('Assistant :', end="")
