@@ -84,7 +84,56 @@ Charge la conversation sélectionner dans la listbox conversations enregistrées
 
 
 ## Tests
+installer pytest 
+```
+pip install -r requirements-dev.txt
+```
 lancer python -m pytest -v à lancer depuis la racine.
 
-## À venir
-Docker…
+## Lancement avec Docker
+
+### Les prérequis : 
+Docker Desktop (version récente) et 
+
+Ollama lancé sous Windows avec le modèle téléchargé 
+```
+ollama pull gemma3:4b
+```
+
+###Le lancement : 
+```
+docker compose up -d --build
+```
+
+Puis aller à l'adresse http://localhost:8501 
+
+### L'arrêt : 
+```
+docker compose down
+```
+Ou avec suppression des volumes 
+```
+docker compose down -v 
+```
+⚠️ Donc toutes les conversations
+
+### La configuration : 
+Le changement de modèle se fait avec la variable CHAT_MODELE dans compose.yaml
+
+### L'architecture : 
+```
+[Navigateur] → [Conteneur : Streamlit] → [Ollama sous Windows]
+```
+
+L'application Python tourne dans un conteneur, et le modèle tourne dans Ollama, installé directement sous Windows. 
+Le conteneur le joint via host.docker.internal.
+L'utilisation de Docker permet une installation facile sans se préoccuper des bibliothèques à charger.
+Le conteneur embarque aussi la bonne version de Python.
+Le modèle n'est pas dans Docker car pour la RAM, Docker s'exécute dans une machine virtuelle limitée à 4 Go dans ma configuration, alors que le modèle en demande 3 à 6.
+Avec l'application seule, la machine virtuelle de Docker n'utilise qu'environ 860 Mo de RAM.
+De plus, importer le modèle implique de retélécharger plusieurs Go dans un volume Docker.
+Enfin Ollama peut servir pour d'autres applications que celles du conteneur.
+
+### Les inconvénients: 
+Tout ne tient pas dans Docker, Ollama doit être installé sur la machine puis le modèle doit être téléchargé avec ollama pull avant de lancer docker compose up.
+l'adresse host.docker.internal existe automatiquement avec Docker Desktop, mais pas avec Docker Engine sous Linux, il faudra donc ajouter l'option extra_hosts dans le compose.yaml.

@@ -1,0 +1,16 @@
+#fichiers individuels
+carnet.md
+
+#dossier
+__pycache__/
+.venv/
+.git/
+Perso/
+conversations/
+.pytest_cache/
+exercices/
+api/
+tests/
+
+#fichiers de même type
+*.pyc
