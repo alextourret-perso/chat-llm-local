@@ -1,0 +1,14 @@
+services:
+  chat:
+    build: .                     # construit l'image à partir du Dockerfile de ce dossier
+    image: chat-llm-local:1.0    # le nom donné à l'image construite
+    ports:
+      - "8501:8501"
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+      CHAT_MODELE: gemma3:4b
+    volumes:
+      - chat-conversations:/app/conversations
+
+volumes:
+  chat-conversations:               # déclare le volume nommé
