@@ -15,6 +15,11 @@ def chargement_conversation(id_conversation):
     st.session_state.id_conversation = id_conversation
     st.session_state.prompt_system = st.session_state.messages[0]["content"]
 
+@st.cache_data
+def cached_format(id_conversation):
+    return stockage.convertion_markdown(id_conversation)
+
+
 st.title("Mon premier ChatBot")
 st.sidebar.title("Paramètres")
 
@@ -43,8 +48,14 @@ with st.sidebar:
     id_conversation = st.selectbox("conversations enregistrées", options = conversations)
     st.button("Charger la conversation", on_click=chargement_conversation, args=(id_conversation,), disabled = not conversations)
     st.button("Nouvelle conversation", on_click=nouvelle_conversation, args=(prompt_system,))
+    st.download_button(
+    label="Sauvegarder la conversation en Markdown",
+    data=cached_format(id_conversation),
+    file_name=f"{id_conversation}.md",
+    mime="text/plain",
+    icon=":material/download:",
+    )
     
-
 #initialise l'historique de chat
 if "messages" not in st.session_state:
     nouvelle_conversation(prompt_system)
