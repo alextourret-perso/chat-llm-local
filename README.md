@@ -76,12 +76,15 @@ Le ChatBot peut se lancer via la commande:
 streamlit run app.py
 ```
 ### Commande disponible
+
 #### Bouton nouvelle conversation
 Remet à zéro l'historique des dialogues
 
 #### Bouton charger la conversation
 Charge la conversation sélectionner dans la listbox conversations enregistrées
 
+#### Bouton Sauvegarder la conversation en Markdown
+Sauvegarde la conversation dans un fichier markdown
 
 ## Tests
 installer pytest 
