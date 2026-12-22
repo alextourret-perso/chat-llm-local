@@ -16,8 +16,11 @@ def chargement_conversation(id_conversation):
     st.session_state.prompt_system = st.session_state.messages[0]["content"]
 
 @st.cache_data
-def cached_format(id_conversation):
-    return stockage.convertion_markdown(id_conversation)
+def cached_format(messages, id_conversation):
+    if not id_conversation:
+        return ""
+    else:
+        return stockage.convertion_markdown(messages, id_conversation)
 
 
 st.title("Mon premier ChatBot")
@@ -41,6 +44,7 @@ if "prompt_system" not in st.session_state:
 conversations = stockage.lister()
 
 
+
 with st.sidebar:
     prompt_system = st.text_area("Prompt systéme: ", key = "prompt_system")
     temperature = st.slider("Température", min_value = 0.0, max_value = 1.5, value = 0.5, step = 0.1)
@@ -48,13 +52,7 @@ with st.sidebar:
     id_conversation = st.selectbox("conversations enregistrées", options = conversations)
     st.button("Charger la conversation", on_click=chargement_conversation, args=(id_conversation,), disabled = not conversations)
     st.button("Nouvelle conversation", on_click=nouvelle_conversation, args=(prompt_system,))
-    st.download_button(
-    label="Sauvegarder la conversation en Markdown",
-    data=cached_format(id_conversation),
-    file_name=f"{id_conversation}.md",
-    mime="text/plain",
-    icon=":material/download:",
-    )
+    
     
 #initialise l'historique de chat
 if "messages" not in st.session_state:
@@ -64,7 +62,15 @@ if st.session_state.messages[0]["content"] != prompt_system:
     nouvelle_conversation(prompt_system)
     st.info("Le prompt système a été modifié.")
 
-
+with st.sidebar:
+    st.download_button(
+        label="Sauvegarder la conversation en Markdown",
+        data=cached_format(st.session_state.messages, st.session_state.id_conversation),
+        file_name=f"{st.session_state.id_conversation}.md",
+        mime="text/plain",
+        icon=":material/download:",
+        disabled = not conversations
+        )
 
 
 
