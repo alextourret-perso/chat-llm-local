@@ -29,6 +29,6 @@ def test_verifier_la_creation_texte_markdown(tmp_path, monkeypatch):
     markdown_attendu = "# Conversation test_id\n\n**Utilisateur :** Où est la bibliothèque ?\n\n**Assistant :** La bibliothèque est située au centre-ville\n\n"
     # Agir
     stockage.sauvegarder("test_id", messages)
-    convertion_markdown = stockage.convertion_markdown("test_id")
+    convertion_markdown = stockage.convertion_markdown(messages, "test_id")
     # Vérifier
     assert markdown_attendu == convertion_markdown
